@@ -734,3 +734,15 @@
 "Writable" = "Writable";
 "write" = "write";
 "Your apps should now function properly." = "Your apps should now function properly.";
+
+// Cyanide/Fluidity port navigation
+"Cyanide Ports" = "Cyanide Ports";
+"Home / SpringBoard / Lock Screen" = "Home / SpringBoard / Lock Screen";
+"Status / Theming / System" = "Status / Theming / System";
+"Tools & JS Tweaks" = "Tools & JS Tweaks";
+"Fluidity" = "Fluidity";
+"Cyanide Home Tweaks" = "Cyanide Home Tweaks";
+"Cyanide Status" = "Cyanide Status";
+"Cyanide Tools" = "Cyanide Tools";
+"Refresh profile" = "Refresh profile";
+"Profile" = "Profile";

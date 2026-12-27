@@ -21,6 +21,8 @@ struct TweaksView: View {
                         .disabled(!mgr.vfsready)
                     NavigationLink("SpringBoard Customizer", destination: SpringBoardView(mgr: mgr))
                         .disabled(!mgr.vfsready)
+                    NavigationLink("Fluidity", destination: FluidityTweakView(mgr: mgr))
+                        .disabled(!mgr.rcready)
                 }
                 
                 Section(header: HeaderLabel(text: "Lock Screen", icon: "lock")) {
@@ -63,6 +65,15 @@ struct TweaksView: View {
                     NavigationLink("Screen Time", destination: ScreenTimeView(mgr: mgr))
                 }
                 
+                Section(header: HeaderLabel(text: "Cyanide Ports", icon: "shippingbox")) {
+                    NavigationLink("Home / SpringBoard / Lock Screen", destination: CyanideHomeTweaksView(mgr: mgr))
+                        .disabled(!mgr.dsready)
+                    NavigationLink("Status / Theming / System", destination: CyanideStatusHubView(mgr: mgr))
+                        .disabled(!mgr.dsready)
+                    NavigationLink("Tools & JS Tweaks", destination: CyanideToolsView())
+                        .disabled(!mgr.dsready)
+                }
+
                 Section(header: HeaderLabel(text: "Broken", icon: "exclamationmark.triangle.fill")) {
                     NavigationLink("DarkBoard", destination: DarkBoardView())
                         .disabled(true)

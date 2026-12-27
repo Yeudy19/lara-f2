@@ -98,6 +98,9 @@ struct lara: App {
             .sheet(isPresented: $iconthememgr.showFixupSheet) {
                 IconThemeFixupView()
             }
+            .onOpenURL { url in
+                _ = CyanideHomeURLHandler.handle(url)
+            }
             .onAppear {
                 let isAutorun = CommandLine.arguments.contains("-autorun") || CommandLine.arguments.contains("-primtest") || CommandLine.arguments.contains("-rcprobe") || CommandLine.arguments.contains("-rctest") || CommandLine.arguments.contains("-rcdump2") || CommandLine.arguments.contains("-rcdump3") || CommandLine.arguments.contains("-lifetest") || CommandLine.arguments.contains("-sysinit") || CommandLine.arguments.contains("-sigtermtest") || CommandLine.arguments.contains("-doubleinit")
                 gAutorunMode = isAutorun
@@ -125,8 +128,27 @@ struct lara: App {
                 _ = RemoteProfileUpdater.shared.ensureProfileForStartup()
                 offsets_init()
                 init_offsets()
-                if !CommandLine.arguments.contains("-profiletest") && !CommandLine.arguments.contains("-profilenet") {
-                    RemoteProfileUpdater.shared.startAsync()
+                if isAutorun && CommandLine.arguments.contains("-profileindex") {
+                    _ = RemoteProfileUpdater.shared.runIndexDiagnostic()
+                    if CommandLine.arguments.contains("-profileindexonly") {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { exit(0) }
+                        return
+                    }
+                }
+                if isAutorun && CommandLine.arguments.contains("-profilerefresh") {
+                    let sem = DispatchSemaphore(value: 0)
+                    var refreshOK = false
+                    RemoteProfileUpdater.shared.refreshProfile { ok, status in
+                        print("[profilerefresh] result=\(ok ? 1 : 0) status=\(status)")
+                        fflush(stdout)
+                        refreshOK = ok
+                        sem.signal()
+                    }
+                    _ = sem.wait(timeout: .now() + 25)
+                    if CommandLine.arguments.contains("-profilerefreshonly") {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { exit(refreshOK ? 0 : 1) }
+                        return
+                    }
                 }
                 iconthememgr.startPendingFixupIfPossible()
                 // beautiful name root

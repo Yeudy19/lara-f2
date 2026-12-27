@@ -734,3 +734,15 @@
 "Writable" = "可写";
 "write" = "只写";
 "Your apps should now function properly." = "你的应用现在应可正常工作。";
+
+// Cyanide/Fluidity port navigation
+"Cyanide Ports" = "Cyanide 移植";
+"Home / SpringBoard / Lock Screen" = "主屏幕 / SpringBoard / 锁屏";
+"Status / Theming / System" = "状态栏 / 主题 / 系统";
+"Tools & JS Tweaks" = "工具与 JS 调整";
+"Fluidity" = "Fluidity";
+"Cyanide Home Tweaks" = "Cyanide 主屏幕调整";
+"Cyanide Status" = "Cyanide 状态与系统";
+"Cyanide Tools" = "Cyanide 工具";
+"Refresh profile" = "刷新配置";
+"Profile" = "配置";

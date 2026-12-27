@@ -22,6 +22,7 @@
 #import "persistence.h"
 #import "ota.h"
 #import "screentime.h"
+#import "classes/cyanide_home/CHome.h"
 
 #import <zlib.h>
 
